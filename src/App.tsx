@@ -14,8 +14,9 @@ import Faq from "./components/Faq";
 import Contato from "./components/Contato";
 import Footer from "./components/Footer";
 import { useScrollEffects } from "./hooks/useScrollEffects";
+import type { CidadeKey } from "./cidades";
 
-export default function App() {
+export default function App({ cidade }: { cidade?: CidadeKey }) {
   useScrollEffects();
 
   // Animação de entrada ao rolar (conteúdo fica visível se o JS falhar)
@@ -76,7 +77,7 @@ export default function App() {
       />
       <Header />
       <main>
-        <Hero />
+        <Hero cidade={cidade} />
         <TrustBar />
         <ParaQuemE />
         <Sobre />

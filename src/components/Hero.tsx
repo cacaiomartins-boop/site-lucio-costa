@@ -1,7 +1,8 @@
 import { clinic, whatsappUrl } from "../data/clinic";
+import { cidades, type CidadeKey } from "../cidades";
 
-export default function Hero() {
-  const h = clinic.hero;
+export default function Hero({ cidade }: { cidade?: CidadeKey }) {
+  const h = { ...clinic.hero, ...(cidade ? cidades[cidade].hero : {}) };
   const bg = clinic.images.heroBackground;
   return (
     <section
